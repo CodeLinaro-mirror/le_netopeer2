@@ -25,6 +25,13 @@
 #include <sys/types.h>
 #include <time.h>
 
+/* weak definitions, a static build links several libraries with the same compat functions */
+#ifdef COMPAT_DEFINE
+# define COMPAT_DECL __attribute__((weak))
+#else
+# define COMPAT_DECL
+#endif
+
 #ifndef __WORDSIZE
 #  if defined __x86_64__ && !defined __ILP32__
 #   define __WORDSIZE 64
@@ -140,47 +147,47 @@
 #endif
 
 #ifndef HAVE_PTHREAD_MUTEX_TIMEDLOCK
-int pthread_mutex_timedlock(pthread_mutex_t *mutex, const struct timespec *abstime);
+COMPAT_DECL int pthread_mutex_timedlock(pthread_mutex_t *mutex, const struct timespec *abstime);
 #endif
 
 #ifndef HAVE_PTHREAD_MUTEX_CLOCKLOCK
-int pthread_mutex_clocklock(pthread_mutex_t *mutex, clockid_t clockid, const struct timespec *abstime);
+COMPAT_DECL int pthread_mutex_clocklock(pthread_mutex_t *mutex, clockid_t clockid, const struct timespec *abstime);
 #endif
 
 #ifndef HAVE_PTHREAD_RWLOCK_CLOCKRDLOCK
-int pthread_rwlock_clockrdlock(pthread_rwlock_t *rwlock, clockid_t clockid, const struct timespec *abstime);
+COMPAT_DECL int pthread_rwlock_clockrdlock(pthread_rwlock_t *rwlock, clockid_t clockid, const struct timespec *abstime);
 #endif
 
 #ifndef HAVE_PTHREAD_RWLOCK_CLOCKWRLOCK
-int pthread_rwlock_clockwrlock(pthread_rwlock_t *rwlock, clockid_t clockid, const struct timespec *abstime);
+COMPAT_DECL int pthread_rwlock_clockwrlock(pthread_rwlock_t *rwlock, clockid_t clockid, const struct timespec *abstime);
 #endif
 
 #ifndef HAVE_PTHREAD_COND_CLOCKWAIT
-int pthread_cond_clockwait(pthread_cond_t *cond, pthread_mutex_t *mutex, clockid_t clockid, const struct timespec *abstime);
+COMPAT_DECL int pthread_cond_clockwait(pthread_cond_t *cond, pthread_mutex_t *mutex, clockid_t clockid, const struct timespec *abstime);
 #endif
 
 #ifndef HAVE_VDPRINTF
-int vdprintf(int fd, const char *format, va_list ap);
+COMPAT_DECL int vdprintf(int fd, const char *format, va_list ap);
 #endif
 
 #ifndef HAVE_ASPRINTF
-int asprintf(char **strp, const char *fmt, ...);
+COMPAT_DECL int asprintf(char **strp, const char *fmt, ...);
 #endif
 
 #ifndef HAVE_VASPRINTF
-int vasprintf(char **strp, const char *fmt, va_list ap);
+COMPAT_DECL int vasprintf(char **strp, const char *fmt, va_list ap);
 #endif
 
 #ifndef HAVE_GETLINE
-ssize_t getline(char **lineptr, size_t *n, FILE *stream);
+COMPAT_DECL ssize_t getline(char **lineptr, size_t *n, FILE *stream);
 #endif
 
 #ifndef HAVE_STRNDUP
-char *strndup(const char *s, size_t n);
+COMPAT_DECL char *strndup(const char *s, size_t n);
 #endif
 
 #ifndef HAVE_STRNSTR
-char *strnstr(const char *s, const char *find, size_t slen);
+COMPAT_DECL char *strnstr(const char *s, const char *find, size_t slen);
 #endif
 
 #ifndef HAVE_STRDUPA
@@ -195,11 +202,11 @@ char *strnstr(const char *s, const char *find, size_t slen);
 #endif
 
 #ifndef HAVE_STRCHRNUL
-char *strchrnul(const char *s, int c);
+COMPAT_DECL char *strchrnul(const char *s, int c);
 #endif
 
 #ifndef HAVE_GET_CURRENT_DIR_NAME
-char *get_current_dir_name(void);
+COMPAT_DECL char *get_current_dir_name(void);
 #endif
 
 #endif /* _COMPAT_H_ */

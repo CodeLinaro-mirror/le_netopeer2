@@ -14,6 +14,8 @@
 #define _POSIX_C_SOURCE 200809L /* fdopen, _POSIX_PATH_MAX, strdup */
 #define _ISOC99_SOURCE /* vsnprintf */
 
+#define COMPAT_DEFINE /* weak definitions, see COMPAT_DECL */
+
 #include "compat.h"
 
 #include <errno.h>
